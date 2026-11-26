@@ -8,123 +8,122 @@ import type { TemplateSet } from './types.js';
 export const EN_TEMPLATES: TemplateSet = {
   topTalker: [
     (v) =>
-      `Thinks this group is a podcast. ${count(v.messages, 'episode')} out, zero subscribers.`,
+      `${count(v.messages, 'message')}, ${v.sharePercent}% of this chat. When the group goes quiet, they keep going.`,
     (v) =>
-      `Owns ${v.sharePercent}% of this chat. Biggest shareholder, and the only one who shows up to the meetings.`,
+      `${v.sharePercent}% of the chat has their name on it. The count is ${count(v.messages, 'message')}.`,
     (v) =>
-      `${count(v.messages, 'message')}. Treats the group chat like a personal diary that occasionally talks back.`,
+      `The chat's main character: ${count(v.messages, 'message')}. Everyone else is the supporting cast.`,
     (v) =>
-      `Types every thought that comes to mind, and a few that don't. Evidence: ${count(v.messages, 'message')}.`,
+      `${count(v.messages, 'message')} sent. The group did not ask for a sequel, and got one anyway.`,
   ],
   slowReplier: [
     (v) =>
-      `Asking them a question is like sending a message in a bottle. It washes ashore about ${duration(v.replyMinutes)} later.`,
+      `Average reply time: ${duration(v.replyMinutes)}. Seen is instant. The answer takes the scenic route.`,
     (v) =>
-      `Average reply time: ${duration(v.replyMinutes)}. Parcels arrive faster, and those come with tracking.`,
+      `A reply lands after ${duration(v.replyMinutes)}, on average. The notification has already given up.`,
     (v) =>
-      `Considers “seen” a complete answer. The written version follows about ${duration(v.replyMinutes)} later.`,
+      `${duration(v.replyMinutes)} between reading and answering. The gap is the whole reply.`,
     (v) =>
-      `Replies after ${duration(v.replyMinutes)} on average. If it's urgent, send a letter. It'll get there first.`,
+      `Mean delay: ${duration(v.replyMinutes)}. Urgent news should not wait on this person.`,
   ],
   planBreaker: [
     (v) =>
-      `Bailed on ${num(v.planBreaks)} plans. Doesn't own a calendar, just a collection of excuses.`,
+      `${num(v.planBreaks)} plans cancelled. The group stopped saving them a seat.`,
     (v) =>
-      `Wrote “can't make it” ${num(v.planBreaks)} times. Inviting them is like trusting the weather forecast.`,
+      `“Can't make it” shows up ${num(v.planBreaks)} times. The plan was the optional part.`,
     (v) =>
-      `“This time I'm definitely coming” has now been proven wrong ${num(v.planBreaks)} times.`,
+      `${num(v.planBreaks)} dropouts. Attendance is a rumor they keep personally disproving.`,
     (v) =>
-      `Something came up at the last minute ${num(v.planBreaks)} times. Nobody has ever found out what.`,
+      `Backed out ${num(v.planBreaks)} times. The calendar learned not to count on them.`,
   ],
   ghost: [
     (v) =>
-      `Went ${num(v.silenceDays)} days without a word. The group was about to put up missing posters.`,
+      `${num(v.silenceDays)} days without a word. The chat carried on without a goodbye.`,
     (v) =>
-      `Vanished for ${num(v.silenceDays)} days, then came back with “what did I miss” like nothing happened.`,
+      `Longest absence: ${num(v.silenceDays)} days. Then a return, with no explanation attached.`,
     (v) =>
-      `Longest silence: ${num(v.silenceDays)} days. Even hibernating bears check in more often.`,
+      `${num(v.silenceDays)} days of silence in a row. The group kept the seat warm anyway.`,
     (v) =>
-      `${num(v.silenceDays)} days of silence in a row. On holiday or just tired of us? Still waiting for a statement.`,
+      `Vanished for ${num(v.silenceDays)} days. The record is the only announcement they made.`,
   ],
   nightOwl: [
-    () => 'Texts at 2 a.m. because nobody is awake to disagree.',
     (v) =>
-      `${v.nightPercent}% of their messages land after midnight. That explains the silence every morning.`,
+      `${v.nightPercent}% of their messages land between midnight and 4 a.m.`,
     (v) =>
-      `The group's night watch. ${v.nightPercent}% of their messages were sent while everyone else slept. Still no overtime pay.`,
+      `Night shift, unpaid. ${v.nightPercent}% of what they write arrives after midnight.`,
     (v) =>
-      `Even the owls are saying “go to bed”. ${v.nightPercent}% of their messages arrive between midnight and 4 a.m.`,
+      `${v.nightPercent}% of their messages show up while the rest of the group is asleep.`,
+    (v) =>
+      `The chat's after-midnight regular. ${v.nightPercent}% of their lines land in that window.`,
   ],
   capsLock: [
     (v) =>
-      `${num(v.capsCount)} messages in ALL CAPS. Claims to be calm. The keyboard disagrees.`,
+      `${num(v.capsCount)} messages written entirely in capitals. The volume is part of the text.`,
     (v) =>
-      `Left Caps Lock on for ${num(v.capsCount)} messages. Not shouting, apparently. Just emphasizing.`,
+      `Caps Lock stayed on for ${num(v.capsCount)} messages. Emphasis, according to them.`,
     (v) =>
-      `${num(v.capsCount)} messages written entirely in capitals. No need for voice notes, the typing is loud enough.`,
+      `${num(v.capsCount)} all-caps messages. No voice note required. The typing is loud enough.`,
     (v) =>
-      `Doesn't trust lowercase letters. We heard all ${num(v.capsCount)} of those messages through the screen.`,
+      `${num(v.capsCount)} messages with the capitals left on. Lowercase never got a turn.`,
   ],
   monologue: [
     (v) =>
-      `${num(v.monologue)} messages in a row with nobody else writing. That's not a chat, that's a TED talk.`,
+      `${num(v.monologue)} messages in a row before anyone else got a word in.`,
     (v) =>
-      `Sent ${num(v.monologue)} messages back to back without a single reply. Technically a conversation, with one participant.`,
+      `A run of ${num(v.monologue)} messages, unanswered. One speaker, many bubbles.`,
     (v) =>
-      `${num(v.monologue)} messages in a row. Has never once fit a full sentence into a single message.`,
+      `${num(v.monologue)} messages back to back. A full sentence never fit in just one.`,
     (v) =>
-      `${num(v.monologue)} messages in one go. Somewhere, a phone put itself on silent in self-defense.`,
+      `${num(v.monologue)} in a row. The rest of the group was the audience for that stretch.`,
   ],
   drama: [
     (v) =>
-      `${num(v.dramaCount)} messages with “!!” or “??”. In their world there is no such thing as ordinary news.`,
+      `${num(v.dramaCount)} messages carry “!!” or “??”. Ordinary news does not survive.`,
     (v) =>
-      `Stacked up exclamation and question marks in ${num(v.dramaCount)} messages. The punctuation is about to unionize.`,
+      `Exclamation and question marks piled up in ${num(v.dramaCount)} messages.`,
     (v) =>
-      `Everything is breaking news. An archive of ${num(v.dramaCount)} “!!” and “??” messages backs this up.`,
+      `${num(v.dramaCount)} messages marked as breaking news, punctuation included.`,
     (v) =>
-      `One exclamation mark is never enough. Used at least two in ${num(v.dramaCount)} messages, just to be safe.`,
+      `One mark is not enough. At least two show up in ${num(v.dramaCount)} messages.`,
   ],
   laugher: [
     (v) =>
-      `${num(v.laughCount)} messages that are pure laughter. Either this group is hilarious or there's a cat on that keyboard.`,
+      `${num(v.laughCount)} messages that are only laughter. The joke got a full reply anyway.`,
     (v) =>
-      `The group's most loyal audience. Laughed at even the worst jokes, ${num(v.laughCount)} times and counting.`,
+      `Laughed in writing ${num(v.laughCount)} times. The group's most reliable audience.`,
     (v) =>
-      `Typed “hahaha” ${num(v.laughCount)} times. We suspect not a single facial muscle moved.`,
+      `${num(v.laughCount)} laughing messages. The punchline was optional. The “haha” was not.`,
     (v) =>
-      `Doesn't tell jokes, just laughs at them. ${num(v.laughCount)} laughing messages make them the group's laugh track.`,
+      `${num(v.laughCount)} times the reply was just laughter. They are the laugh track.`,
   ],
   media: [
     (v) =>
-      `Sent ${num(v.mediaCount)} photos, videos and stickers. If your phone storage is full, now you know why.`,
+      `${num(v.mediaCount)} photos, videos and stickers. Typing was the option they skipped.`,
     (v) =>
-      `Too lazy to type, never too lazy to send. ${num(v.mediaCount)} media messages make them the group's archivist.`,
+      `${num(v.mediaCount)} media messages. A sentence would have been shorter. They sent the file.`,
     (v) =>
-      `${num(v.mediaCount)} media messages. Why use one sentence when three stickers and a video will do?`,
+      `The group's archive: ${num(v.mediaCount)} photos, videos and stickers, and counting.`,
     (v) =>
-      `Treats the group as personal cloud storage. ${num(v.mediaCount)} files uploaded so far.`,
+      `${num(v.mediaCount)} files dropped in the chat. Storage pressure has a name now.`,
   ],
   quiet: [
     (v) =>
-      `Rumored to be in this group. The only evidence we have is ${v.sharePercent}% of the messages.`,
+      `${v.sharePercent}% of the messages. On the member list, barely in the conversation.`,
     (v) =>
-      `The group's silent partner, holding ${v.sharePercent}% of the chat. Reads everything, gets involved in nothing.`,
-    () =>
-      'Writes little, reads everything. Possibly the most dangerous member of the group.',
+      `Share of the chat: ${v.sharePercent}%. Reads the thread. Leaves it untouched.`,
     (v) =>
-      `Total contribution: ${v.sharePercent}%. Not chatting, just observing. Nobody knows who gets the report.`,
+      `${v.sharePercent}% and no more. Present, and careful not to leave a trace.`,
+    (v) =>
+      `Total contribution: ${v.sharePercent}%. The rest is listening.`,
   ],
   average: [
-    () =>
-      'Nothing in the stats stands out. The jury settled on “most consistent member of the group”.',
     (v) =>
-      `Perfectly balanced at ${count(v.messages, 'message')}. No drama, no disappearing acts. Suspiciously well adjusted.`,
-    () =>
-      'We looked for something to tease and found nothing. Being this normal is the suspicious part.',
+      `${count(v.messages, 'message')}, right in the middle. No record and no disappearance.`,
     (v) =>
-      `The group's insurance policy. While everyone else spirals, they keep calm and carry on: ${count(v.messages, 'message')} so far.`,
+      `Steady at ${count(v.messages, 'message')}. Nothing spikes, nothing goes missing.`,
     (v) =>
-      `No records, no incidents. With ${count(v.messages, 'message')}, the least problematic member. For now.`,
+      `${count(v.messages, 'message')} and no standout stat. The even one in the group.`,
+    (v) =>
+      `No extremes on the sheet. ${count(v.messages, 'message')}, then they stop.`,
   ],
 };

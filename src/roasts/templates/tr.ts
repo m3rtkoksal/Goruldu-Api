@@ -8,124 +8,122 @@ import type { TemplateSet } from './types.js';
 export const TR_TEMPLATES: TemplateSet = {
   topTalker: [
     (v) =>
-      `Bu grubu podcast sanıyor. ${num(v.messages)} bölüm yayınlamış, abone olan yok.`,
+      `${num(v.messages)} mesaj, sohbetin %${v.sharePercent}'i. Grup susunca cümleyi o bitiriyor.`,
     (v) =>
-      `%${v.sharePercent} hisseyle grubun en büyük ortağı. Genel kurulu da tek başına topluyor.`,
+      `Sohbetin ${percentOf(v.sharePercent)} onun. Sayaç ${num(v.messages)} mesajı gösteriyor.`,
     (v) =>
-      `Grup sussa da o yazar. ${num(v.messages)} mesajla bu sohbetin hem sunucusu hem konuğu.`,
+      `Grubun ana karakteri. ${num(v.messages)} mesaj, geri kalanlar figüran.`,
     (v) =>
-      `Aklına gelen her şeyi yazıyor, gelmeyeni de. Kanıtı: ${num(v.messages)} mesaj.`,
+      `${num(v.messages)} mesaj yolladı. Devamını kimse istemedi, o yine de yazdı.`,
   ],
   slowReplier: [
     (v) =>
-      `Ona soru sormak, şişeye mesaj koyup denize atmak gibi. Ortalama ${duration(v.replyMinutes)} sonra kıyıya vuruyor.`,
+      `Ortalama cevap süresi ${duration(v.replyMinutes)}. Görüldü anında, cevap dolambaçlı yoldan geliyor.`,
     (v) =>
-      `Mesajlara ortalama ${duration(v.replyMinutes)} sonra dönüyor. Kargo bile daha hızlı, üstelik takip numarası var.`,
+      `Cevap ortalama ${duration(v.replyMinutes)} sonra düşüyor. Bildirim o sırada çoktan pes etmiş oluyor.`,
     (v) =>
-      `Onun için “görüldü” başlı başına bir cevap. Yazılısı ortalama ${duration(v.replyMinutes)} sonra geliyor.`,
+      `Okumakla yazmak arasında ${duration(v.replyMinutes)} var. Asıl cevap o ara.`,
     (v) =>
-      `Ortalama ${duration(v.replyMinutes)} sonra cevap veriyor. Acil bir şey varsa mektup yazın, daha erken ulaşır.`,
+      `Ortalama gecikme ${duration(v.replyMinutes)}. Acil haber bu kişiyi beklemesin.`,
   ],
   planBreaker: [
     (v) =>
-      `${num(v.planBreaks)} planı bozdu. Takvimi yok, sadece mazereti var.`,
+      `${num(v.planBreaks)} plan iptal. Grup ona yer ayırmayı bıraktı.`,
     (v) =>
-      `${num(v.planBreaks)} kez “gelemiyorum” yazdı. Onu plana dahil etmek, hava durumuna güvenmek gibi.`,
+      `“Gelemiyorum” ${num(v.planBreaks)} kez yazılmış. Plan, işin isteğe bağlı kısmıymış.`,
     (v) =>
-      `“Bu sefer kesin geliyorum” sözü ${num(v.planBreaks)} kez boşa çıktı.`,
+      `${num(v.planBreaks)} kez son anda çıktı. Katılım, kendi eliyle çürüttüğü bir söylenti.`,
     (v) =>
-      `${num(v.planBreaks)} kez son anda işi çıktı. O işin ne olduğunu hâlâ kimse bilmiyor.`,
+      `${num(v.planBreaks)} kez geri adım. Takvim artık onu hesaba katmıyor.`,
   ],
   ghost: [
     (v) =>
-      `${num(v.silenceDays)} gün tek kelime yazmadı. Grup tam kayıp ilanı verecekti ki geri döndü.`,
+      `${num(v.silenceDays)} gün tek kelime yok. Sohbet vedasız devam etti.`,
     (v) =>
-      `${num(v.silenceDays)} gün ortadan kayboldu, sonra hiçbir şey olmamış gibi “ne kaçırdım” diye geri geldi.`,
+      `En uzun kayboluş ${num(v.silenceDays)} gün. Dönüş var, açıklama yok.`,
     (v) =>
-      `En uzun sessizliği ${num(v.silenceDays)} gün. Kış uykusundaki ayılar bile arada bir kıpırdıyor.`,
+      `Üst üste ${num(v.silenceDays)} gün sessizlik. Grup yeri yine de boş bırakmadı.`,
     (v) =>
-      `${num(v.silenceDays)} gün boyunca ses vermedi. Tatilde miydi, bize mi küstü, hâlâ açıklama bekleniyor.`,
+      `${num(v.silenceDays)} gün ortada yoktu. Tek duyuru, bu rekorun kendisi.`,
   ],
   nightOwl: [
-    () =>
-      'Gece ikide yazıyor, çünkü o saatte itiraz edecek kimse uyanık değil.',
     (v) =>
-      `Mesajlarının ${percentOf(v.nightPercent)} gece yarısından sonra. Sabahları neden cevap vermediği de anlaşıldı.`,
+      `Mesajlarının ${percentOf(v.nightPercent)} gece yarısı ile sabah dört arasında.`,
     (v) =>
-      `Grubun gece bekçisi. Mesajlarının ${percentOf(v.nightPercent)} herkes uyurken yazılmış, nöbet parası istemesi an meselesi.`,
+      `Ücretsiz gece vardiyası. Yazdıklarının ${percentOf(v.nightPercent)} gece yarısından sonra.`,
     (v) =>
-      `Baykuşlar bile ona “yat artık” diyor. Mesajlarının ${percentOf(v.nightPercent)} gece yarısı ile sabah dört arasında.`,
+      `Mesajlarının ${percentOf(v.nightPercent)} grup uyurken düşüyor.`,
+    (v) =>
+      `Grubun gece yarısı müdavimi. Satırlarının ${percentOf(v.nightPercent)} o aralıkta.`,
   ],
   capsLock: [
     (v) =>
-      `${num(v.capsCount)} mesajı baştan sona büyük harfle yazmış. Sakin olduğunu söylüyor, klavyesi aynı fikirde değil.`,
+      `${num(v.capsCount)} mesaj baştan sona büyük harf. Ses, metnin parçası.`,
     (v) =>
-      `Caps Lock ${num(v.capsCount)} mesaj boyunca açık kalmış. Bağırmıyormuş, sadece vurguluyormuş.`,
+      `Caps Lock ${num(v.capsCount)} mesaj boyunca açık kaldı. Kendince sadece vurgu.`,
     (v) =>
-      `${num(v.capsCount)} mesaj tamamen büyük harf. Sesli mesaj atmasına gerek yok, yazısı zaten bağırıyor.`,
+      `${num(v.capsCount)} mesaj tamamen büyük harf. Ses kaydına gerek yok, yazı zaten yüksek.`,
     (v) =>
-      `Küçük harflere güveni yok. ${num(v.capsCount)} mesajını ekranın öbür tarafından duyduk.`,
+      `${num(v.capsCount)} mesajda küçük harf hiç sıra gelmedi.`,
   ],
   monologue: [
     (v) =>
-      `Art arda ${num(v.monologue)} mesaj atmış, araya giren olmamış. Buna sohbet denmez, konferans denir.`,
+      `Araya kimse giremeden art arda ${num(v.monologue)} mesaj.`,
     (v) =>
-      `Kimse cevap yazmadan üst üste ${num(v.monologue)} mesaj. Kendi kendine konuşmanın yazılısı da varmış.`,
+      `${num(v.monologue)} mesajlık cevapsız seri. Bir konuşmacı, bir sürü balon.`,
     (v) =>
-      `${num(v.monologue)} mesajı art arda sıraladı. Bir cümleyi tek mesaja sığdırmak ona göre değil.`,
+      `Üst üste ${num(v.monologue)} mesaj. Tek cümle tek balona sığmıyor.`,
     (v) =>
-      `Üst üste ${num(v.monologue)} mesaj. Bildirim sesinden bıkan telefonlar kendini sessize aldı.`,
+      `${num(v.monologue)} mesaj art arda. O aralıkta grup seyirciydi.`,
   ],
   drama: [
     (v) =>
-      `${num(v.dramaCount)} mesajında “!!” ya da “??” var. Onun dünyasında sıradan haber diye bir şey yok.`,
+      `${num(v.dramaCount)} mesajda “!!” ya da “??” var. Sıradan haber dayanamıyor.`,
     (v) =>
-      `${num(v.dramaCount)} mesajda ünlemleri ve soru işaretlerini üst üste dizdi. Noktalama işaretleri sendika kurmak üzere.`,
+      `Ünlem ve soru işareti ${num(v.dramaCount)} mesajda üst üste binmiş.`,
     (v) =>
-      `Her şey onun için son dakika haberi. ${num(v.dramaCount)} mesajlık “!!” ve “??” arşivi bunun kanıtı.`,
+      `${num(v.dramaCount)} mesaj son dakika haberi gibi işaretlenmiş.`,
     (v) =>
-      `Tek ünlem ona yetmiyor. ${num(v.dramaCount)} mesajda en az iki tane kullandı, garanti olsun diye.`,
+      `Tek işaret yetmiyor. ${num(v.dramaCount)} mesajda en az iki tane var.`,
   ],
   laugher: [
     (v) =>
-      `${num(v.laughCount)} mesajı gülmekten ibaret. Ya grup çok komik ya da klavyesinin üstünde kedi geziyor.`,
+      `${num(v.laughCount)} mesaj sadece gülmekten ibaret. Espriye tam boy cevap buymuş.`,
     (v) =>
-      `Grubun en sadık seyircisi. En kötü espriye bile güldü, sayaç ${num(v.laughCount)} gösteriyor.`,
+      `Yazıyla ${num(v.laughCount)} kez güldü. Grubun en sağlam seyircisi.`,
     (v) =>
-      `${num(v.laughCount)} kez “hahaha” yazdı. O sırada yüzünde tek kasın bile oynamadığından şüpheleniyoruz.`,
+      `${num(v.laughCount)} gülme mesajı. Esprinin kendisi isteğe bağlı, “haha” değil.`,
     (v) =>
-      `Espri yapmıyor, espriye gülüyor. ${num(v.laughCount)} gülme mesajıyla grubun kahkaha efekti.`,
+      `${num(v.laughCount)} kez cevap yalnızca kahkaha. Grubun gülme efekti o.`,
   ],
   media: [
     (v) =>
-      `${num(v.mediaCount)} fotoğraf, video ve çıkartma yollamış. Telefonunuzun hafızası neden doldu, artık biliyorsunuz.`,
+      `${num(v.mediaCount)} fotoğraf, video ve çıkartma. Yazmak, atladığı seçenek.`,
     (v) =>
-      `Yazmaya üşeniyor, göndermeye üşenmiyor. ${num(v.mediaCount)} medya mesajıyla grubun arşiv sorumlusu.`,
+      `${num(v.mediaCount)} medya mesajı. Cümle daha kısa olurdu, o dosyayı yolladı.`,
     (v) =>
-      `${num(v.mediaCount)} medya mesajı. Tek cümleyle anlatacağı şeyi üç çıkartma ve bir videoyla anlatıyor.`,
+      `Grubun arşivi: ${num(v.mediaCount)} fotoğraf, video ve çıkartma.`,
     (v) =>
-      `Grubu kişisel bulut depolaması sanıyor. Şimdiye kadar ${num(v.mediaCount)} dosya yükledi.`,
+      `Sohbete ${num(v.mediaCount)} dosya bırakıldı. Hafıza dolmasının bir adı var.`,
   ],
   quiet: [
     (v) =>
-      `Grupta olduğu söyleniyor. Kanıt olarak elimizde mesajların sadece ${percentOf(v.sharePercent)} var.`,
+      `Mesajların ${percentOf(v.sharePercent)}. Listede var, sohbette yok denecek kadar az.`,
     (v) =>
-      `%${v.sharePercent} payla grubun sessiz ortağı. Her şeyi okuyor, hiçbir şeye karışmıyor.`,
-    () =>
-      'Az yazıyor ama hepsini okuyor. Grubun en tehlikeli üyesi o olabilir.',
+      `Payı %${v.sharePercent}. Okuyor, üstüne bir şey bırakmıyor.`,
     (v) =>
-      `Toplam katkısı %${v.sharePercent}. Konuşmuyor, gözlem yapıyor. Raporun kime gittiği bilinmiyor.`,
+      `%${v.sharePercent}, fazlası yok. Orada, iz bırakmamaya özen gösteriyor.`,
+    (v) =>
+      `Toplam katkı %${v.sharePercent}. Gerisi dinlemek.`,
   ],
   average: [
-    () =>
-      'İstatistiklerinde göze batan tek bir şey yok. Jüri ona “grubun en istikrarlı üyesi” ödülünü uygun gördü.',
     (v) =>
-      `${num(v.messages)} mesajla tam kararında. Ne olay çıkarıyor ne ortadan kayboluyor, şüphe çekecek kadar dengeli.`,
-    () =>
-      'Dalga geçecek tek bir veri bulamadık. Asıl şüpheli olan da bu kadar düzgün olması.',
+      `${num(v.messages)} mesaj, tam ortada. Ne rekor var ne kayboluş.`,
     (v) =>
-      `Grubun sigortası. Herkes dağıtırken o ${num(v.messages)} mesajla ortamı sakince topluyor.`,
+      `${num(v.messages)} mesajla sabit. Ne sıçrama var ne eksilme.`,
     (v) =>
-      `Rekoru yok, vukuatı yok. ${num(v.messages)} mesajla grubun en sorunsuz üyesi. Şimdilik.`,
+      `${num(v.messages)} mesaj, göze batan bir sayı yok. Grubun düzgün olanı.`,
+    (v) =>
+      `Uç yok. ${num(v.messages)} mesaj, sonra duruyor.`,
   ],
 };
