@@ -67,15 +67,24 @@ export class AiRoastGenerator implements RoastGenerator {
   }
 
   async generate(request: RoastRequestDto): Promise<Roast[]> {
-    if (!this.apiKey) {
-      throw new AiGeneratorError('not_configured');
-    }
-    const content = await this.requestCompletion(request, this.apiKey);
+    const content = await this.complete(
+      buildSystemPrompt(request.locale),
+      buildUserMessage(request),
+    );
     return this.parseRoasts(content, request);
   }
 
-  private async requestCompletion(
-    request: RoastRequestDto,
+  /** One JSON completion. Throws when no key is set. */
+  async complete(system: string, user: string): Promise<string> {
+    if (!this.apiKey) {
+      throw new AiGeneratorError('not_configured');
+    }
+    return this.requestContent(system, user, this.apiKey);
+  }
+
+  private async requestContent(
+    system: string,
+    user: string,
     apiKey: string,
   ): Promise<string> {
     let payload: unknown;
@@ -90,8 +99,8 @@ export class AiRoastGenerator implements RoastGenerator {
           model: this.model,
           response_format: { type: 'json_object' },
           messages: [
-            { role: 'system', content: buildSystemPrompt(request.locale) },
-            { role: 'user', content: buildUserMessage(request) },
+            { role: 'system', content: system },
+            { role: 'user', content: user },
           ],
         }),
         signal: AbortSignal.timeout(this.timeoutMs),

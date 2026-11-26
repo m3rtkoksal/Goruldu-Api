@@ -3,6 +3,7 @@ import { ConfigModule, ConfigService } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { readPositiveInt } from './config/env.js';
 import { HealthModule } from './health/health.module.js';
+import { ReadingModule } from './reading/reading.module.js';
 import { RoastsModule } from './roasts/roasts.module.js';
 
 const ONE_MINUTE_MS = 60_000;
@@ -29,6 +30,7 @@ const DEFAULT_RATE_LIMIT_PER_MINUTE = 10;
     }),
     HealthModule,
     RoastsModule,
+    ReadingModule,
   ],
 })
 export class AppModule {}

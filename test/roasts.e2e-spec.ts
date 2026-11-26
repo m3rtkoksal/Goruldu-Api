@@ -578,4 +578,91 @@ describe('Görüldü API (e2e)', () => {
       }
     });
   });
+
+  describe('POST /v1/reading', () => {
+    const reading = {
+      locale: 'tr',
+      viewer: 'Mert',
+      chat: {
+        title: 'Tayfa',
+        participantCount: 2,
+        totalMessages: 40,
+        activeDays: 3,
+      },
+      participants: [
+        {
+          name: 'Mert',
+          messages: 30,
+          sharePercent: 75,
+          avgReplyMinutes: 4,
+          nightPercent: 10,
+        },
+        {
+          name: 'Emir',
+          messages: 10,
+          sharePercent: 25,
+          avgReplyMinutes: null,
+          nightPercent: 0,
+        },
+      ],
+      lines: [
+        {
+          id: 'd0',
+          kind: 'drama',
+          name: 'Emir',
+          replyTo: 'Mert',
+          text: 'ara +90 532 111 22 33 hemen',
+        },
+      ],
+    };
+
+    it('stays on the template and does not call out when no key is set', async () => {
+      const target = await startApp();
+      const response = await request(target.getHttpServer())
+        .post('/v1/reading')
+        .send(reading);
+
+      expect(response.status).toBe(200);
+      expect(response.body.source).toBe('template');
+      expect(response.body.roles.map((role: { name: string }) => role.name)).toEqual([
+        'Mert',
+        'Emir',
+      ]);
+      expect(fetchMock).not.toHaveBeenCalled();
+    });
+
+    it('asks the model with the phone number removed', async () => {
+      const target = await startApp({
+        AI_API_KEY: 'test-ai-key',
+        AI_BASE_URL: 'https://ai.example.test/v1/',
+        AI_MODEL: 'test-model',
+      });
+      fetchMock.mockResolvedValue(
+        completion(
+          JSON.stringify({
+            vibeTitle: 'Gece vardiyası',
+            vibeLine: 'Az kişi, çok mesaj.',
+            roles: [
+              { name: 'Mert', title: 'Grubun motoru', line: 'Sohbetin çoğu ondan.' },
+              { name: 'Emir', title: 'Kısa cevap', line: 'Az yazıyor.' },
+            ],
+            captions: [{ id: 'd0', line: 'Emir numara istemiş.' }],
+          }),
+        ),
+      );
+
+      const response = await request(target.getHttpServer())
+        .post('/v1/reading')
+        .send(reading);
+      const sent = JSON.parse(
+        (fetchMock.mock.calls[0]?.[1] as { body: string }).body,
+      ) as { messages: { content: string }[] };
+
+      expect(response.status).toBe(200);
+      expect(response.body.source).toBe('ai');
+      expect(response.body.vibeTitle).toBe('Gece vardiyası');
+      expect(sent.messages[1]?.content).not.toContain('532');
+      expect(sent.messages[1]?.content).not.toContain('test-ai-key');
+    });
+  });
 });
