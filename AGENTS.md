@@ -36,6 +36,8 @@ Katmanlar: controller yalnızca HTTP ile ilgilenir, service üretici seçer, ür
 
 `app.setup.ts` hem gerçek sunucuda hem testlerde kullanılır. HTTP davranışını değiştiren her şeyi oraya koyun.
 
+`karne/` klasörü sunucunun parçası değildir: telefonda hesaplanan karnenin kurallarını, referans uygulamasını ve örnek dosyalarını tutar (bkz. `karne/KARNE-KURALLARI.md`). `karne/fixtures/*.expected.json` dosyalarını elle düzenlemeyin; `karne/reference/report.py` ile yeniden üretin ve iOS ile Android repolarındaki kopyaları aynı değişiklikte güncelleyin.
+
 ## Komutlar
 
 ```bash
@@ -43,6 +45,7 @@ npm run lint     # oxlint, hatasız geçmeli
 npm run build    # nest build
 npm test         # jest: birim + uçtan uca
 npm run format   # prettier
+./scripts/check-karne.sh   # karne/ değiştiyse: referans çıktılar tutuyor mu
 ```
 
 Bir değişikliği bitirmeden önce üçünü de (lint, build, test) çalıştırın.

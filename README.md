@@ -181,3 +181,20 @@ Yapılacaklar ve bilinmesi gerekenler:
 4. Dosya sistemi kalıcı değildir. Servis zaten diske hiçbir şey yazmaz.
 5. `render.yaml` ücretsiz planı (`plan: free`) seçer. Ücretsiz servisler 15 dakika istek almazsa uykuya geçer ve ilk istek yavaş cevaplanır. Yayına çıkarken planı değiştirin.
 6. Dağıtımdan sonra hız sınırının doğru IP'yi gördüğünü kontrol edin. Render'ın önünde birden fazla proxy bulunur ve doğru sayı `TRUST_PROXY_HOPS` ile ayarlanır. Değer düşükse farklı kullanıcılar aynı sayacı paylaşır ve haksız yere 429 alır. Değer yüksekse istemci `X-Forwarded-For` başlığını uydurarak sınırı aşabilir. Kontrol için aynı ağdan art arda istek atın ve her seferinde başka bir uydurma `X-Forwarded-For` değeri gönderin: sınır yine de devreye giriyorsa değer yüksek değildir. Ardından farklı bir ağdan istek atın: cevaptaki `X-RateLimit-Remaining` başlığı baştan başlıyorsa değer düşük değildir.
+
+## Karne kuralları (`karne/`)
+
+Karne sunucuda hesaplanmaz; iOS ve Android telefonda hesaplar. İki platformun aynı dosyadan aynı karneyi çıkarması için kuralların tek kaynağı bu repodaki `karne/` klasörüdür. Sunucu kodu bu klasörü kullanmaz.
+
+| Yol | İçerik |
+| --- | --- |
+| `karne/KARNE-KURALLARI.md` | Kuralların yazılı hali |
+| `karne/reference/report.py` | Kesin kaynak olan referans uygulama (Python 3, bağımlılığı yok) |
+| `karne/stopwords.txt` | Sözlük kartında sayılmayan kelimeler |
+| `karne/fixtures/` | Örnek dışa aktarımlar ve beklenen karne çıktıları (`*.expected.json`) |
+
+Örnek sohbetlerin hepsi sentetiktir, gerçek kişi ya da mesaj içermez. Kural değişikliği önce burada yapılır, beklenen çıktılar yeniden üretilir, sonra [Goruldu-iOS](https://github.com/m3rtkoksal/Goruldu-iOS) ve [Goruldu-Android](https://github.com/m3rtkoksal/Goruldu-Android) repolarındaki kopyalar ve motorlar güncellenir.
+
+```bash
+./scripts/check-karne.sh   # referans uygulama kayıtlı çıktıları hâlâ üretiyor mu
+```

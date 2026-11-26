@@ -1,0 +1,2 @@
+# Örnek sohbet dosyaları bayt bayt korunmalı (CRLF ve BOM içerenler var).
+karne/fixtures/* -text
