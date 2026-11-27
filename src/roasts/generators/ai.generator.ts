@@ -75,17 +75,22 @@ export class AiRoastGenerator implements RoastGenerator {
   }
 
   /** One JSON completion. Throws when no key is set. */
-  async complete(system: string, user: string): Promise<string> {
+  async complete(
+    system: string,
+    user: string,
+    timeoutMs = this.timeoutMs,
+  ): Promise<string> {
     if (!this.apiKey) {
       throw new AiGeneratorError('not_configured');
     }
-    return this.requestContent(system, user, this.apiKey);
+    return this.requestContent(system, user, this.apiKey, timeoutMs);
   }
 
   private async requestContent(
     system: string,
     user: string,
     apiKey: string,
+    timeoutMs: number,
   ): Promise<string> {
     let payload: unknown;
     try {
@@ -103,7 +108,7 @@ export class AiRoastGenerator implements RoastGenerator {
             { role: 'user', content: user },
           ],
         }),
-        signal: AbortSignal.timeout(this.timeoutMs),
+        signal: AbortSignal.timeout(timeoutMs),
       });
       if (!response.ok) {
         throw new AiGeneratorError(`http_${response.status}`);

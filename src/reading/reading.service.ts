@@ -40,6 +40,7 @@ export class ReadingService {
         const content = await this.ai.complete(
           readingSystemPrompt(cleaned.locale),
           readingUserMessage(cleaned),
+          25_000,
         );
         return { source: 'ai', ...this.parse(content, cleaned) };
       } catch (error) {

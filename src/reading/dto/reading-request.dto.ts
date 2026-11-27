@@ -61,6 +61,14 @@ export class ReadingPersonDto {
   @Min(0)
   @Max(100)
   nightPercent: number;
+
+  /** Words this person repeats. Missing on older clients. */
+  @IsOptional()
+  @IsArray()
+  @ArrayMaxSize(3)
+  @IsString({ each: true })
+  @Length(1, 24, { each: true })
+  words?: string[];
 }
 
 export class ReadingLineDto {
