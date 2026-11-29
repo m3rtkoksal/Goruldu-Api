@@ -654,9 +654,10 @@ describe('Görüldü API (e2e)', () => {
       const response = await request(target.getHttpServer())
         .post('/v1/reading')
         .send(reading);
-      const sent = JSON.parse(
-        (fetchMock.mock.calls[0]?.[1] as { body: string }).body,
-      ) as { messages: { content: string }[] };
+      const body = fetchMock.mock.calls[0]?.[1]?.body;
+      const sent = JSON.parse(typeof body === 'string' ? body : '{}') as {
+        messages: { content: string }[];
+      };
 
       expect(response.status).toBe(200);
       expect(response.body.source).toBe('ai');

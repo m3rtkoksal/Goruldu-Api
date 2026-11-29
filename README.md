@@ -144,7 +144,41 @@ Hatalar Nest'in standart biçimindedir: `{ "statusCode", "message", "error" }`.
 | 413 | Gövde 32 kB sınırını aşıyor |
 | 429 | Hız sınırı aşıldı |
 
-AI tarafındaki hiçbir hata 5xx olarak dönmez. Zaman aşımı, 2xx dışı cevap, bozuk JSON ya da beklenmeyen biçim durumunda servis şablonlara döner ve `source: "template"` ile cevap verir.
+`/v1/roasts` için AI tarafındaki hiçbir hata 5xx olarak dönmez. Zaman aşımı, 2xx dışı cevap, bozuk JSON ya da beklenmeyen biçim durumunda servis şablonlara döner ve `source: "template"` ile cevap verir.
+
+### `POST /v1/replies`
+
+Ne Yazsam uygulaması içindir: bir sohbetin son satırlarından, kullanıcının gönderebileceği üç cevap önerir. Bu uç, diğerlerinden farklı olarak mesaj metni alır. Uygulama metni yalnızca kullanıcı izin verdikten sonra gönderir; ekran görüntüsü telefonda metne çevrilir, görsel sunucuya gelmez. Gizlilik kuralları aynen geçerlidir: satırlar, bağlam ve üretilen cevaplar saklanmaz ve loglanmaz. Bağlantılar, e-posta adresleri ve telefon numaraları AI çağrısından önce silinir.
+
+| Alan | Tür | Kural |
+| --- | --- | --- |
+| `locale` | metin | `"tr"` ya da `"en"`. Cevaplar sohbetin dilinde yazılır; dil anlaşılmıyorsa bu değer kullanılır |
+| `tone` | metin | `"playful"`, `"flirty"`, `"warm"`, `"distant"`, `"direct"` |
+| `context` | metin, isteğe bağlı | 1-140 karakter, kullanıcının tek satırlık notu |
+| `lines` | dizi | 1-24 öğe, eskiden yeniye. Her biri `{ "from": "me" / "them" / "unknown", "text": 1-300 karakter }` |
+| `avoid` | dizi, isteğe bağlı | 0-6 öğe, her biri 1-280 karakter. "Yeniden yaz" için: daha önce gösterilen öneriler |
+
+Cevap (200):
+
+```json
+{ "status": "ok", "replies": ["...", "...", "..."] }
+```
+
+İstem bazı sohbetlere cevap yazmayı reddeder. O zaman cevap yine 200'dür:
+
+```json
+{ "status": "declined", "reason": "unwanted", "replies": [] }
+```
+
+| `reason` | Ne zaman |
+| --- | --- |
+| `minor` | Taraflardan birinin reşit olmadığına dair işaret var |
+| `unwanted` | Karşı taraf hayır demiş ya da cevap vermeyi bırakmış ve kullanıcı yine de yazmak istiyor |
+| `harm` | Tehdit, şantaj, ifşa, takip, taciz ya da engeli aşma isteği |
+
+Israr, suçluluk duygusu, kıskandırma gibi baskı taktikleri reddedilmez ama yazılmaz: istem bağlamın o kısmını yok sayar ve saygılı cevaplar üretir. Sınırlar `src/replies/replies.prompt.ts` içindedir.
+
+Bu ucun şablon yedeği yoktur, çünkü hazır bir cümle okumadığı mesaja cevap veremez. `AI_API_KEY` ayarlı değilse ya da AI çağrısı başarısız olursa (zaman aşımı, bozuk JSON, üçten az cevap) **503** döner; uygulama hatayı gösterir. 400, 401, 413 ve 429 kodları `/v1/roasts` ile aynıdır. Zaman aşımı 20 saniyedir.
 
 ## Satırlar nasıl üretilir
 
