@@ -5,7 +5,7 @@ Görüldü API: telefonun gönderdiği sohbet istatistiği özetinden üye baş�
 ## Gizlilik kuralları (pazarlık konusu değil)
 
 - Kalıcılık yok: veritabanı, dosyaya yazma, önbellek ya da kuyruk eklemeyin.
-- İstek gövdesini, katılımcı adlarını, kelimeleri ve üretilen satırları loglamayın. Hata mesajlarını da loglamayın, içlerinde gövdeden parça olabilir.
+- İstek gövdesini, katılımcı adlarını, kelimeleri, sohbet satırlarını ve üretilen satırları ya da cevapları loglamayın. Hata mesajlarını da loglamayın, içlerinde gövdeden parça olabilir.
 - Loga yalnızca kısa neden kodları düşer (ör. `http_500`, `timeout`, hata sınıfının adı).
 - Telemetri ya da izleme aracı eklemeyin (ör. `@nestjs/observe`): istek verisini dışarı taşır.
 
@@ -29,6 +29,7 @@ src/roasts/
     ai.generator.ts         OpenAI uyumlu Chat Completions çağrısı (fetch) ve cevap doğrulaması
     ai.prompt.ts            Sistem istemi ve kullanıcı mesajı
   templates/                tr.ts, en.ts (cümleler), format.ts (sayı, süre, yüzde eki)
+src/replies/                POST /v1/replies (Ne Yazsam): sohbet satırlarından üç cevap; şablon yedeği yok, AI hatasında 503
 test/                       Uçtan uca testler (supertest), örnek veri, jest hazırlık dosyası
 ```
 
@@ -55,7 +56,8 @@ Bir değişikliği bitirmeden önce üçünü de (lint, build, test) çalıştı
 - Proje ESM'dir: göreli importlar `.js` ile biter. Testlerde `jest` nesnesi `@jest/globals` içinden import edilir.
 - Şablon eklerken ya da değiştirirken: özellik başına dil başına en az 3 varyant, en fazla yaklaşık 140 karakter, emoji yok, ada ek getirmeyin (ad cümlede geçmez). Türkçe sayılar `formatNumberTr`, yüzde ekleri `formatPercentPossessiveTr` ile yazılır.
 - Ton: arkadaşlar arası sevecen takılma. Dış görünüş, beden, etnik köken, din, cinsiyet, cinsel yönelim, sağlık ve engellilik üzerine şaka yok. Küfür yok.
-- AI hatası asla 5xx döndürmez, şablona düşer.
+- AI hatası `/v1/roasts` ve `/v1/reading` için asla 5xx döndürmez, şablona düşer. `/v1/replies` tek istisnadır: şablonu yoktur, 503 döner.
+- `/v1/replies` güvenlik sınırları (ısrar ve baskı yok, reşit olmayan, hayır demiş kişi, tehdit ve ifşa) `src/replies/replies.prompt.ts` içindedir. Sınırı gevşeten bir değişiklik kabul edilmez; `test/replies.e2e-spec.ts` bu satırların istemde durduğunu sınar.
 - `test/support/nest-esm-for-cjs.ts` dosyasını silmeyin: `@nestjs/throttler` CommonJS olarak yayımlanıyor ve jest, Node 24.9 öncesinde ESM olan Nest paketlerini `require` ile yükleyemiyor.
 
 ## Yasaklar
